@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessible Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f4f6;
+ color:#222;
+}
+header{
+ background:#172554;
+ color:white;
+ padding:20px;
+}
+nav a{
+ color:white;
+ margin-right:18px;
+ text-decoration:none;
+}
+.container{
+ display:flex;
+ min-height:80vh;
+}
+aside{
+ width:220px;
+ background:#e0e7ff;
+ padding:20px;
+}
+aside a{
+ display:block;
+ padding:12px;
+ color:#172554;
+}
+main{
+ flex:1;
+ padding:25px;
+}
+section{
+ background:white;
+ padding:20px;
+ margin-bottom:20px;
+ border-radius:8px;
+}
+label{
+ display:block;
+ margin:12px 0 5px;
+}
+input,button{
+ padding:10px;
+ margin-bottom:10px;
+}
+input{
+ width:100%;
+ max-width:400px;
+}
+button{
+ background:#1d4ed8;
+ color:white;
+ border:0;
+ border-radius:5px;
+ cursor:pointer;
+}
+button:focus,a:focus,input:focus{
+ outline:3px solid orange;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+}
+th,td{
+ border:1px solid #aaa;
+ padding:10px;
+ text-align:left;
+}
+footer{
+ background:#172554;
+ color:white;
+ text-align:center;
+ padding:15px;
+}
+dialog{
+ border:2px solid #172554;
+ border-radius:8px;
+ padding:25px;
+}
+@media(max-width:600px){
+ .container{display:block}
+ aside{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Accessible Dashboard</h1>
+<nav aria-label="Main navigation">
+<a href="#home">Home</a>
+<a href="#users">Users</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="container">
+
+<aside aria-label="Sidebar navigation">
+<h2>Menu</h2>
+<a href="#home">Dashboard</a>
+<a href="#users">User Data</a>
+<a href="#contact">Contact Form</a>
+</aside>
+
+<main id="home">
+
+<section>
+<h2>Welcome</h2>
+<p>This is a semantic HTML5 accessible dashboard.</p>
+<button id="openModal" type="button">Open Dialog</button>
+</section>
+
+<section id="users">
+<h2>User Information</h2>
+<table>
+<caption>Sample User Records</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Name</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Rahul</td><td>Active</td></tr>
+<tr><td>2</td><td>Amit</td><td>Inactive</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="contact">
+<h2>Contact Form</h2>
+<form id="contactForm">
+<label for="name">Your Name</label>
+<input id="name" name="name" required>
+
+<label for="email">Email Address</label>
+<input id="email" name="email" type="email" required>
+
+<label for="message">Message</label>
+<input id="message" name="message" required>
+
+<button type="submit">Submit</button>
+</form>
+<p id="result" role="status" aria-live="polite"></p>
+</section>
+
+</main>
+</div>
+
+<dialog id="myDialog" aria-labelledby="dialogTitle">
+<h2 id="dialogTitle">Information</h2>
+<p>This is an accessible modal dialog.</p>
+<button id="closeModal" type="button">Close</button>
+</dialog>
+
+<footer>
+<p>Accessible Dashboard | 2026</p>
+</footer>
+
+<script>
+const dialog = document.getElementById("myDialog");
+
+document.getElementById("openModal").onclick = () => {
+ dialog.showModal();
+};
+
+document.getElementById("closeModal").onclick = () => {
+ dialog.close();
+};
+
+document.getElementById("contactForm").onsubmit = function(e){
+ e.preventDefault();
+ document.getElementById("result").textContent =
+ "Form submitted successfully!";
+};
+</script>
+
+</body>
+</html>
